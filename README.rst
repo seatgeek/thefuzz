@@ -4,7 +4,7 @@
 TheFuzz
 =======
 
-Fuzzy string matching like a boss. It uses `Levenshtein Distance <https://en.wikipedia.org/wiki/Levenshtein_distance>`_ to calculate the differences between sequences in a simple-to-use package.
+Fuzzy string matching like a boss. It uses Indel distance (`Levenshtein Distance <https://en.wikipedia.org/wiki/Levenshtein_distance>`_ with a substitution weight of 2, implemented via RapidFuzz) to calculate the differences between sequences in a simple-to-use package.
 
 Requirements
 ============
