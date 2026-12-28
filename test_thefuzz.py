@@ -180,6 +180,7 @@ class RatioTest(unittest.TestCase):
     def testEmptyStringsScore100(self):
         self.assertEqual(fuzz.ratio("", ""), 100)
         self.assertEqual(fuzz.partial_ratio("", ""), 100)
+        self.assertEqual(fuzz.token_set_ratio("", ""), 100)
 
     def testIssueSeven(self):
         s1 = "HSINCHUANG"
@@ -289,7 +290,7 @@ class RatioTest(unittest.TestCase):
 
     def testCheckEmptyString(self):
         for scorer in scorers:
-            if scorer in {fuzz.token_set_ratio, fuzz.partial_token_set_ratio, fuzz.WRatio, fuzz.UWRatio, fuzz.QRatio, fuzz.UQRatio}:
+            if scorer in {fuzz.partial_token_set_ratio, fuzz.WRatio, fuzz.UWRatio, fuzz.QRatio, fuzz.UQRatio}:
                 self.assertEqual(scorer('', ''), 0)
             else:
                 self.assertEqual(scorer('', ''), 100)

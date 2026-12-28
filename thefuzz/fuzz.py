@@ -71,6 +71,12 @@ def partial_token_sort_ratio(s1, s2, force_ascii=True, full_process=True):
 
 
 def token_set_ratio(s1, s2, force_ascii=True, full_process=True):
+    if s1 is not None and s2 is not None:
+        if full_process:
+            if not utils.full_process(s1, force_ascii) and not utils.full_process(s2, force_ascii):
+                return 100
+        elif s1 == s2 == "":
+            return 100
     return _rapidfuzz_scorer(_token_set_ratio, s1, s2, force_ascii, full_process)
 
 
