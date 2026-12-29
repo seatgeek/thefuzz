@@ -9,7 +9,7 @@ Fuzzy string matching like a boss. It uses `Levenshtein Distance <https://en.wik
 Requirements
 ============
 
--  Python 3.8 or higher
+-  Python 3.11 or higher
 -  `rapidfuzz <https://github.com/maxbachmann/RapidFuzz/>`_
 
 For testing

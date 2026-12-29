@@ -18,7 +18,7 @@ setup(
     packages=['thefuzz'],
     # keep for backwards compatibility of projects depending on `thefuzz[speedup]`
     extras_require={'speedup': []},
-    install_requires=['rapidfuzz>=3.0.0, < 4.0.0'],
+    install_requires=['rapidfuzz>=3.0.0, < 5.0.0'],
     url='https://github.com/seatgeek/thefuzz',
     license="MIT",
     classifiers=[
@@ -26,16 +26,15 @@ setup(
         'License :: OSI Approved :: MIT License',
         'Programming Language :: Python',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.9',
-        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
         'Programming Language :: Python :: 3 :: Only',
     ],
     description='Fuzzy string matching in python',
     long_description=long_description,
     zip_safe=True,
-    python_requires='>=3.8'
+    python_requires='>=3.11'
 )
