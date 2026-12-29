@@ -435,9 +435,18 @@ def dedupe(
             In: dedupe(contains_dupes)
             Out: ['Frodo Baggins', 'Samwise G.', 'Bilbo Baggins', 'Gandalf']
     """
+    items = list(contains_dupes)
+    processor = _get_processor(default_processor, scorer)
+    processed = []
+    for item in items:
+        _validate_query_preprocessing(item, default_processor)
+        processed.append(processor(item))
+
     deduped = set()
-    for item in contains_dupes:
-        matches = extractBests(item, contains_dupes, scorer=scorer, score_cutoff=threshold, limit=None)
-        deduped.add(max(matches, key=lambda x: (len(x[0]), x[0]))[0])
+    for query in processed:
+        matches = rprocess.extract(
+            query, processed, scorer=_get_scorer(scorer),
+            processor=None, score_cutoff=threshold, limit=None)
+        deduped.add(max((items[j] for _, _, j in matches), key=lambda x: (len(x), x)))
 
     return list(deduped) if len(deduped) != len(contains_dupes) else contains_dupes
