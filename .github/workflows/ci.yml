@@ -8,11 +8,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
         test-cmd: [pytest]
         include:
-          - python-version: "3.8"
-            test-cmd: python setup.py check --restructuredtext --strict --metadata
           - python-version: "3.11"
             test-cmd: python setup.py check --restructuredtext --strict --metadata
     steps:
